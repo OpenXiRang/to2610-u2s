@@ -1,0 +1,64 @@
+name: to2610-u2s
+version: 0.1.0
+spec: '0.3'
+identity:
+  slug: to2610-u2s
+  display_name: Coreless USB 2.0 to SPI bridge
+  category: soc
+  maturity: simulated
+  summary: Coreless USB 2.0 to SPI bridge assembled declaratively via the XiRang neutral waist with zero hand-written RTL glue.
+bus: none
+instances:
+- name: usb0
+  of: usb2
+  with:
+    mode: device
+    phy: fs
+    sof: false
+    hostBridge: true
+  ctrl: false
+- name: spi0
+  of: spi
+  with:
+    csWidth: 1
+    lines: 1
+    loopback: true
+  addr: 0x10000000
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
+  usb2: ^0.1
+  spi: ^0.1
+asic:
+  top: to2610_u2s
+  frame: mpc
+  mhz: 50
+  flow: syn_sta
+  pads:
+  - usb0_pins_dp_o
+  - usb0_pins_dm_o
+  - usb0_pins_oe
+  - usb0_pins_dp_pullup
+  - usb0_pins_dp_i
+  - usb0_pins_dm_i
+  - spi0_pins_sck
+  - spi0_pins_cs_n
+  - spi0_pins_io_o
+  - spi0_pins_io_oe
+  - spi0_pins_io_i
+  tie:
+    usb0_pins_ulpi_data_i: 0
+    usb0_pins_ulpi_dir: 0
+    usb0_pins_ulpi_nxt: 0
+  unused:
+  - usb0_pins_ulpi_data_o
+  - usb0_pins_ulpi_stp
+  - irqs
+tasks:
+  chip:
+    desc: Generate MPC-Frame RTL and run end-to-end USB2-to-SPI verification
+    run: bash htest/chip.sh {{out}}
+    timeout: 1800
+test:
+  upstream:
+  - { name: chip, task: chip, timeout: 1800 }
