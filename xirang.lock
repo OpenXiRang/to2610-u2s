@@ -1,0 +1,33 @@
+xirang-lock: 1
+top: to2610-u2s
+packages:
+- name: amba
+  version: 0.1.0
+  kind: library
+  source:
+    path: amba
+  digest: sha256:459a82addcf8b1b91be0fecf505c4fd4
+- name: hwcore
+  version: 0.1.0
+  kind: library
+  source:
+    path: hwcore
+  digest: sha256:ccf98a0cce9f2e115b20473d4f4b42e0
+- name: spi
+  version: 0.1.0
+  kind: ip
+  source:
+    path: spi
+  digest: sha256:993696e93c8df9f56e18a6145afccca5
+- name: to2610-u2s
+  version: 0.1.0
+  kind: ip
+  source:
+    path: to2610-u2s
+  digest: sha256:d7bfe2539e395f713d2b156d7fe34774
+- name: usb2
+  version: 0.1.0
+  kind: ip
+  source:
+    path: usb2
+  digest: sha256:b807b28f502099aa4e37fe930494b3e3
